@@ -1,0 +1,370 @@
+/* General Styles */
+:root {
+    --transition-speed: 0.3s;
+    --primary-color: #2563eb;
+    --primary-rgb: 37,99,235;
+    --secondary-color: #3b82f6;
+    --accent-color: #60a5fa;
+    --border-radius: 12px;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+}
+
+body {
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar Styles */
+.navbar {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 0;
+}
+
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    transition: transform var(--transition-speed);
+}
+
+.navbar-brand:hover .logo {
+    transform: scale(1.1);
+}
+
+.brand-text {
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.nav-link {
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 1rem !important;
+    margin: 0 0.25rem;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: all var(--transition-speed);
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    font-size: 1.25rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-speed);
+}
+
+.theme-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Theme Styles */
+body.light-theme {
+    --bg-color: #ffffff;
+    --text-color: #212529;
+    --card-bg: #ffffff;
+    --card-border: rgba(0,0,0,0.125);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+body.dark-theme {
+    --bg-color: #0f172a;
+    --text-color: #e2e8f0;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255,255,255,0.05);
+    --primary-color: #60a5fa;
+    --secondary-color: #3b82f6;
+    --accent-color: #2563eb;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Dark Theme Overrides */
+.dark-theme .navbar {
+    background-color: rgba(15, 23, 42, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark-theme .navbar-brand,
+.dark-theme .nav-link {
+    color: var(--text-color) !important;
+}
+
+.dark-theme .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.dark-theme .card {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    color: var(--text-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.dark-theme .logo {
+    filter: invert(1);
+}
+
+.dark-theme .theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark-theme #map {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark-theme .form-control {
+    background-color: #3a3a4e;
+    border-color: var(--card-border);
+    color: var(--text-color);
+}
+
+.dark-theme .form-control:focus {
+    background-color: #3a3a4e;
+    color: var(--text-color);
+}
+
+.dark-theme .footer {
+    background-color: #2a2a3e !important;
+}
+
+/* Section Management */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Map Styles */
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 0.5rem;
+}
+
+/* Card Styles */
+.card {
+    transition: all var(--transition-speed);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Pharmacy Cards */
+.pharmacy-card {
+    height: 100%;
+    backdrop-filter: blur(10px);
+}
+
+.pharmacy-card .medicines-list {
+    font-size: 0.9em;
+    color: var(--text-muted);
+}
+
+.pharmacy-card .card-body {
+    padding: 1.5rem;
+}
+
+.pharmacy-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.dark-theme .pharmacy-icon {
+    background-color: rgba(var(--bs-primary-rgb), 0.2);
+}
+
+/* Categories Grid */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    border: 1px solid var(--card-border);
+    background: transparent;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    font-size: 0.9rem;
+    color: var(--text-color);
+    text-align: center;
+    justify-content: center;
+}
+
+.category-chip:hover {
+    background: rgba(var(--primary-rgb), 0.1);
+    border-color: var(--primary-color);
+}
+
+.category-chip.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.search-container {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.dark-theme .search-container {
+    background: rgba(30, 41, 59, 0.5);
+}
+
+/* Search Result Cards */
+.medicine-card {
+    height: 100%;
+}
+
+.medicine-category {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    background: rgba(var(--primary-rgb), 0.1);
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.medicine-card .card-footer {
+    background: transparent;
+    border-top: 1px solid var(--card-border);
+}
+
+/* Status Indicators */
+.status-available {
+    color: #198754;
+}
+
+.status-unavailable {
+    color: #dc3545;
+}
+
+/* Footer */
+.footer {
+    margin-top: auto;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    #map {
+        height: 300px;
+    }
+}
+
+/* Medicines list for selected categories */
+.meds-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.med-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,0.06);
+    background: transparent;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.med-chip:hover {
+    transform: translateY(-2px);
+    background: rgba(var(--primary-rgb, 37,99,235), 0.08);
+}
+
+.med-chip.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.category-meds {
+    margin-top: 0.5rem;
+}
+
+/* Medicine thumbnail used in cards and detail panel */
+.med-thumb {
+    width: 64px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.6);
+    padding: 6px;
+}
+
+/* Medicine detail card */
+#med-detail .card-body {
+    gap: 1rem;
+}
+
+#med-detail img.med-thumb {
+    width: 96px;
+    height: 64px;
+}
